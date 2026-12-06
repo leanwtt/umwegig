@@ -1,8 +1,12 @@
 {
   "name": "umwegig",
+  "main": "worker.js",
   "compatibility_date": "2025-01-01",
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   }
 }
