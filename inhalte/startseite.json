@@ -1,0 +1,38 @@
+{
+  "hero_text": "Umwegig zeigt die braunen Hinweistafeln an Deutschlands Autobahnen, die auf Burgen, Städte und Landschaften neben der Strecke aufmerksam machen – und erzählt, was dahintersteckt.",
+  "was_absatz1": "Das sind die braunen Schilder am Rand der Autobahn, die auf Sehenswürdigkeiten, Städte, Landschaften und Regionen in der Umgebung hinweisen. In der Straßenverkehrs-Ordnung (StVO) heißen sie **Zeichen 386.3**, „Touristische Unterrichtungstafel“.",
+  "was_absatz2": "Sie gehören zur Familie der touristischen Hinweise: Zeichen 386.1 sind die einzelnen Hinweisschilder, Zeichen 386.2 touristische Wegweiser. Die Unterrichtungstafel ist die große Variante für die Autobahn, die schon im Vorbeifahren neugierig machen soll.",
+  "legende_1": "**Das Piktogramm** zeigt auf einen Blick, worum es geht, etwa eine Burg, eine Kirche oder eine Landschaft.",
+  "legende_2": "**Der Name** nennt das Ziel, das ein Stück neben der Strecke liegt.",
+  "legende_3": "**Braun mit weißer Schrift** ist in Deutschland die Farbe für Kultur und Tourismus.",
+  "warum_text": "Wer vorbeifährt, hat selten Zeit nachzuschauen, was hinter dem Namen steckt. Hier siehst du, wo die Tafeln stehen, und kannst in Ruhe nachlesen, was dich am Umweg erwartet.",
+  "schritte": [
+    {
+      "titel": "Karte öffnen",
+      "text": "Alle Tafeln liegen auf einer Karte, gebündelt zu Gruppen, die sich beim Hineinzoomen auflösen."
+    },
+    {
+      "titel": "Suchen und filtern",
+      "text": "Finde Tafeln nach Namen oder zeige nur die mit Wikipedia-Verweis oder eigenem Beitrag."
+    },
+    {
+      "titel": "Mehr erfahren",
+      "text": "Ein Klick öffnet Wikipedia, den Beitrag oder die Stelle in OpenStreetMap. Mit „Überrasch mich“ landest du bei einer zufälligen Tafel."
+    }
+  ],
+  "faq": [
+    {
+      "frage": "Sind das alle Tafeln in Deutschland?",
+      "antwort": "Nein, es ist nur das, was in OpenStreetMap erfasst ist. Die Daten sind also nicht vollständig, und Namen oder Verweise fehlen manchmal."
+    },
+    {
+      "frage": "Darf ich dort anhalten?",
+      "antwort": "Die Tafeln stehen am Rand der Autobahn und sind Hinweise aus dem Auto. Halten ist dort nicht erlaubt. Die Ziele erreichst du über die nächste Ausfahrt."
+    },
+    {
+      "frage": "Eine Tafel fehlt oder ist falsch. Was tun?",
+      "antwort": "Im Popup jeder Tafel gibt es einen Link, mit dem du sie in OpenStreetMap korrigieren kannst. Nach der nächsten wöchentlichen Aktualisierung erscheint die Änderung hier."
+    }
+  ],
+  "daten_text": "Die Standorte stammen aus OpenStreetMap und werden einmal pro Woche aktualisiert. Fehlt eine Tafel, kann sie dort jeder ergänzen, sie erscheint dann automatisch hier."
+}
