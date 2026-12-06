@@ -1,7 +1,8 @@
 // Passwortschutz (HTTP Basic Auth) vor der statischen Seite.
 // Das Passwort liegt als geheimer Wert SITE_PASSWORD bei Cloudflare, nicht im Code.
-// Der Benutzername ist beliebig.
+// Benutzername: umwegig (fest im Code).
 const enc = new TextEncoder();
+const USER = 'umwegig';
 
 async function same(a, b) {
   // Zeitkonstanter Vergleich über Hashes
@@ -19,12 +20,15 @@ export default {
     }
     const h = request.headers.get('Authorization') || '';
     if (h.startsWith('Basic ')) {
-      let pw = '';
+      let user = '', pw = '';
       try {
         const dec = new TextDecoder().decode(Uint8Array.from(atob(h.slice(6)), c => c.charCodeAt(0)));
-        pw = dec.slice(dec.indexOf(':') + 1);
+        const i = dec.indexOf(':');
+        user = dec.slice(0, i);
+        pw = dec.slice(i + 1);
       } catch {}
-      if (await same(pw, env.SITE_PASSWORD)) return env.ASSETS.fetch(request);
+      const okUser = await same(user, USER), okPw = await same(pw, env.SITE_PASSWORD);
+      if (okUser && okPw) return env.ASSETS.fetch(request);
     }
     return new Response('Bitte anmelden.', {
       status: 401,
