@@ -1,9 +1,11 @@
 ---
-title: "Sternwarte Bergedorf – Hamburgs Blick ins Weltall"
+title: Sternwarte Bergedorf – Hamburgs Blick ins Weltall
 date: 2026-12-02
-summary: "Ein Park mit Kuppeln und historischen Teleskopen am Gojenberg: was hinter der braunen Tafel zur Sternwarte in Hamburg-Bergedorf steckt."
-osm: 3703566216
+summary: 'Ein Park mit Kuppeln und historischen Teleskopen am Gojenberg: was hinter der braunen Tafel zur Sternwarte in Hamburg-Bergedorf steckt.'
+osm: '3703566216'
 wikipedia: de:Hamburger Sternwarte
+image_alt: ''
+image_credit: ''
 ---
 Wer in Hamburg auf der Autobahn die braune Tafel zur Sternwarte Bergedorf sieht, kann einen ungewöhnlichen Abstecher machen: zu einem Ensemble aus Kuppelbauten, Park und alten Teleskopen im Südosten der Stadt.
 
