@@ -113,7 +113,7 @@ const iconHP=L.divIcon({className:'',html:'<div class="pin hp"></div>',iconSize:
 let all=[],onW=false,onB=false,posts={};
 const wikiUrl=w=>w&&w.includes(':')?`https://${w.split(':')[0]}.wikipedia.org/wiki/${encodeURIComponent(w.split(':').slice(1).join(':'))}`:null;
 function dist(a,b){const r=Math.PI/180,dx=(b.x-a.x)*r*Math.cos((a.y+b.y)/2*r),dy=(b.y-a.y)*r;return Math.sqrt(dx*dx+dy*dy)*6371}
-function gkey(e){return e.w?'w:'+e.w.toLowerCase().replace(/_/g,' '):(e.n?'n:'+e.n.trim().toLowerCase():null)}
+function gkey(e){return e.n?e.n.trim().toLowerCase().replace(/\s+/g,' ')+'|'+(e.w?e.w.toLowerCase().replace(/_/g,' '):''):null}
 let groups={};
 function siblings(e){const k=gkey(e);return k?(groups[k]||[]).filter(o=>o.e.i!==e.i).sort((a,b)=>dist(e,a.e)-dist(e,b.e)):[]}
 function popup(e){
