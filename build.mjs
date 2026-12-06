@@ -58,7 +58,7 @@ body{margin:0;background:var(--d);color:var(--l);font:17px/1.65 system-ui,-apple
 body::before{content:"";position:fixed;inset:0;z-index:0;background:url(/map-bg.svg) center/cover no-repeat;opacity:.38;pointer-events:none}
 main,footer{position:relative;z-index:1}
 a{color:#c4b5fd}
-.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:12px max(16px,calc((100% - 1120px)/2)) 12px max(16px,calc((100vw - 1120px)/2));background:rgba(21,18,27,.85);backdrop-filter:blur(12px);border-bottom:3px dashed rgba(243,233,216,.22)}
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:12px max(16px,calc((100% - 1120px)/2)) 12px max(16px,calc((100vw - 1120px)/2));background:rgba(21,18,27,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(243,233,216,.16)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;text-decoration:none;color:#fff}
 .mark{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 10px rgba(217,70,239,.45))}
 .wm{height:36px;width:auto;color:#fff;margin-top:2px}
@@ -67,7 +67,6 @@ a{color:#c4b5fd}
 main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:32px 16px 48px}
 .hero{position:relative;margin:8px 0 8px;padding:56px 24px 64px;text-align:center;border-radius:28px;background:linear-gradient(180deg,#221e2d,#16131d);border:1px solid rgba(243,233,216,.2);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
 .hero::before{content:"";position:absolute;width:420px;height:420px;left:-140px;top:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(139,92,246,.28),rgba(139,92,246,0));z-index:-1}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:5px;background:repeating-linear-gradient(90deg,var(--mk) 0 38px,transparent 38px 76px);opacity:.38}
 .hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.4;padding-bottom:.08em;margin:0 0 10px;background:linear-gradient(90deg,#e9d5ff,#a78bfa,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{max-width:640px;margin:0 auto 24px;color:var(--m);font-size:1.1rem}
 .btn{display:inline-block;margin:4px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 8px 24px rgba(139,92,246,.4)}
@@ -95,7 +94,7 @@ article{max-width:760px;margin:0 auto}
 .card,.steps li,.faq details{border:2px solid rgba(243,233,216,.2);box-shadow:inset 0 0 0 4px var(--d2),inset 0 0 0 5px rgba(243,233,216,.1)}
 a.card:hover{box-shadow:inset 0 0 0 4px var(--d2),inset 0 0 0 5px rgba(243,233,216,.25),0 10px 30px rgba(139,92,246,.25)}
 .btn.alt{border-color:rgba(243,233,216,.4)}
-footer{border-top:3px dashed rgba(243,233,216,.18)}
+footer{border-top:1px solid rgba(243,233,216,.16)}
 h2{letter-spacing:.005em}
 .sg i{box-shadow:0 3px 10px rgba(0,0,0,.45)}
 
@@ -254,7 +253,6 @@ write('index.html', page({
 <a class="btn big" href="/karte/">Zur Karte →</a>
 <div class="cta2"><a class="btn alt" href="/beitraege/">${IC_BOOK}Beiträge lesen</a><a class="btn alt" href="/karte/?zufall=1">${IC_DICE}Überrasch mich</a></div>
 ${n ? `<script>(function(){var e=document.querySelector('.cnt');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var n=+e.dataset.n,t0=performance.now(),D=1600;function f(t){var p=Math.min(1,(t-t0)/D),v=Math.round(n*(1-Math.pow(1-p,3)));e.textContent=v.toLocaleString('de');if(p<1)requestAnimationFrame(f)}e.textContent='0';requestAnimationFrame(f)})()</script>` : ''}</section>
-${ROUTE}
 <h2 class="sg"><i>01</i>Was sind touristische Unterrichtungstafeln?</h2>
 <div class="split"><div>
 <p>${inline(S.was_absatz1)}</p>
@@ -267,7 +265,6 @@ ${ROUTE}
 <p>${inline(S.warum_text)}</p>
 <h2 class="sg"><i>03</i>So funktioniert Tafelrunde</h2>
 <ol class="steps">${(S.schritte || []).map(x => `<li><b>${esc(x.titel)}</b>${inline(x.text || '')}</li>`).join('')}</ol>
-${ROUTE}
 <div class="faq"><h2 class="sg"><i>04</i>Häufige Fragen</h2>
 ${(S.faq || []).map(x => `<details><summary>${esc(x.frage)}</summary><p>${inline(x.antwort || '')}</p></details>`).join('')}</div>
 <h2 class="sg"><i>05</i>Neueste Beiträge</h2><div class="grid">${posts.slice(0, 3).map(card).join('') || '<p>Noch keine Beiträge.</p>'}</div>
