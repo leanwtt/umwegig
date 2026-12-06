@@ -8,7 +8,7 @@
 <meta property="og:title" content="Tafelrunde – Karte der touristischen Unterrichtungstafeln">
 <meta property="og:description" content="Entdecke die braunen Tafeln an deutschen Autobahnen auf einer interaktiven Karte, mit Suche und Filter.">
 <meta property="og:locale" content="de_DE">
-<meta name="theme-color" content="#1e1033">
+<meta name="theme-color" content="#15121b">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Tafelrunde – Karte der touristischen Unterrichtungstafeln</title>
@@ -16,13 +16,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <style>
-:root{--p:#8b5cf6;--p2:#d946ef;--d:#1e1033;--d2:#2a1748;--l:#ede9fe;--m:#a89bc7}
+:root{--p:#8b5cf6;--p2:#d946ef;--d:#15121b;--d2:#1f1b29;--l:#f1ede6;--m:#aaa3b8;--mk:#f3e9d8}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--d);color:var(--l)}
 #map{height:100%}
 .leaflet-tile-pane{filter:invert(1) hue-rotate(235deg) saturate(.7) brightness(.95) contrast(.9)}
 .panel{position:absolute;z-index:1000;top:12px;left:12px;width:min(380px,calc(100% - 24px));border-radius:18px;
- background:rgba(30,16,51,.86);backdrop-filter:blur(14px);border:1px solid rgba(167,139,250,.35);box-shadow:0 10px 40px rgba(139,92,246,.35)}
+ background:rgba(21,18,27,.86);backdrop-filter:blur(14px);border:1px solid rgba(243,233,216,.35);box-shadow:0 10px 40px rgba(139,92,246,.35)}
 .top{display:flex;align-items:center;gap:10px;padding:12px 14px}
 .logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--p),var(--p2));display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(139,92,246,.6)}
 h1{margin:0;font-size:1.2rem;line-height:1.4;padding-bottom:.05em;background:linear-gradient(90deg,#e9d5ff,#a78bfa,#d946ef);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -33,16 +33,16 @@ h1{margin:0;font-size:1.2rem;line-height:1.4;padding-bottom:.05em;background:lin
 .min .body{display:none}
 .sw{position:relative}
 .sw svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.6;pointer-events:none}
-#q{width:100%;padding:11px 36px 11px 38px;border-radius:12px;border:1px solid rgba(167,139,250,.3);background:var(--d2);color:var(--l);font-size:.95rem;outline:none}
+#q{width:100%;padding:11px 36px 11px 38px;border-radius:12px;border:1px solid rgba(243,233,216,.3);background:var(--d2);color:var(--l);font-size:.95rem;outline:none}
 #q:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(139,92,246,.3)}
 #x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--m);cursor:pointer;font-size:1rem;display:none}
-#res{margin:8px 0 0;max-height:220px;overflow:auto;display:none;border-radius:12px;background:var(--d2);border:1px solid rgba(167,139,250,.2)}
-#res button{display:block;width:100%;text-align:left;padding:9px 12px;background:none;border:0;border-bottom:1px solid rgba(167,139,250,.12);color:var(--l);cursor:pointer;font-size:.9rem}
+#res{margin:8px 0 0;max-height:220px;overflow:auto;display:none;border-radius:12px;background:var(--d2);border:1px solid rgba(243,233,216,.2)}
+#res button{display:block;width:100%;text-align:left;padding:9px 12px;background:none;border:0;border-bottom:1px solid rgba(243,233,216,.12);color:var(--l);cursor:pointer;font-size:.9rem}
 #res button:last-child{border:0}
 #res button:hover{background:rgba(139,92,246,.25)}
 #res small{display:block;color:var(--m);font-size:.74rem}
 .chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.chip{padding:6px 12px;border-radius:999px;border:1px solid rgba(167,139,250,.4);background:transparent;color:var(--l);font-size:.8rem;cursor:pointer}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid rgba(243,233,216,.4);background:transparent;color:var(--l);font-size:.8rem;cursor:pointer}
 .chip.on{background:linear-gradient(135deg,var(--p),var(--p2));border-color:transparent;color:#fff}
 #cnt{margin:10px 2px 0;font-size:.78rem;color:var(--m)}
 .pin{width:20px;height:20px;border-radius:50% 50% 50% 0;background:linear-gradient(135deg,#c4b5fd,#7c3aed);transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 0 12px #8b5cf6}
@@ -55,11 +55,11 @@ h1{margin:0;font-size:1.2rem;line-height:1.4;padding-bottom:.05em;background:lin
 .pd{font-size:.85rem;color:var(--m);margin-bottom:8px}
 .pl a{display:inline-block;margin:4px 6px 0 0;padding:5px 11px;border-radius:999px;background:rgba(139,92,246,.25);color:#e9d5ff;text-decoration:none;font-size:.8rem}
 .pl a:hover{background:var(--p);color:#fff}
-.leaflet-bar a{background:var(--d2);color:var(--l);border-color:rgba(167,139,250,.3)}
+.leaflet-bar a{background:var(--d2);color:var(--l);border-color:rgba(243,233,216,.3)}
 .leaflet-bar a:hover{background:var(--p);color:#fff}
-.f{position:absolute;z-index:1000;left:12px;bottom:12px;font-size:.8rem;padding:4px 10px;border-radius:10px;background:rgba(30,16,51,.8)}
+.f{position:absolute;z-index:1000;left:12px;bottom:12px;font-size:.8rem;padding:4px 10px;border-radius:10px;background:rgba(21,18,27,.8)}
 .f a{color:#c4b5fd;margin:0 4px}
-.leaflet-control-attribution{background:rgba(30,16,51,.8)!important;color:var(--m)!important}
+.leaflet-control-attribution{background:rgba(21,18,27,.8)!important;color:var(--m)!important}
 .leaflet-control-attribution a{color:#c4b5fd!important}
 .pin.hp{width:24px;height:24px;background:linear-gradient(135deg,#f5d0fe,#d946ef);box-shadow:0 0 0 3px rgba(217,70,239,.3),0 0 18px #e879f9}
 .chip.act{border-style:dashed}
