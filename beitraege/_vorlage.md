@@ -1,6 +1,6 @@
 ---
 title: Vorlage - Beitrag
-date: 2026-12-31
+date: 2026-11-30
 summary: Ein bis zwei Sätze, die auf der Startseite und in der Beitragsliste erscheinen.
 osm: ''
 wikipedia: de:Artikelname
