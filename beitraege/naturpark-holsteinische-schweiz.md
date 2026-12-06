@@ -1,9 +1,11 @@
 ---
-title: "Holsteinische Schweiz – Seen, Hügel und eine Eiche mit Postadresse"
+title: Holsteinische Schweiz – Seen, Hügel und eine Eiche mit Postadresse
 date: 2026-12-06
-summary: "Zwischen Plön, Eutin und der Ostsee liegt eine Hügellandschaft voller Seen: was die braune Tafel zum Naturpark Holsteinische Schweiz verspricht."
-osm: 478802101
-wikipedia: "de:Naturpark Holsteinische Schweiz"
+summary: 'Zwischen Plön, Eutin und der Ostsee liegt eine Hügellandschaft voller Seen: was die braune Tafel zum Naturpark Holsteinische Schweiz verspricht.'
+osm: 478802101, 13171718137
+wikipedia: de:Naturpark Holsteinische Schweiz
+image_alt: ''
+image_credit: ''
 ---
 Die braune Tafel „Naturpark Holsteinische Schweiz“ zeigt dir, dass hinter der nächsten Ausfahrt eine ganz andere Seite von Schleswig-Holstein beginnt: nicht flaches Land, sondern eine hügelige Landschaft mit Wäldern, Wiesen und vielen Seen.
 
