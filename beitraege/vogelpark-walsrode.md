@@ -1,9 +1,11 @@
 ---
-title: "Walsrode – wo über 4.000 Vögel zu Hause sind"
+title: Walsrode – wo über 4.000 Vögel zu Hause sind
 date: 2026-12-06
-summary: "Aus einer privaten Fasanenzucht wurde einer der größten Vogelparks der Welt: was hinter der braunen Tafel zum Vogelpark Walsrode steckt."
-osm: 4885790755
-wikipedia: "de:Weltvogelpark Walsrode"
+summary: 'Aus einer privaten Fasanenzucht wurde einer der größten Vogelparks der Welt: was hinter der braunen Tafel zum Vogelpark Walsrode steckt.'
+osm: 4885790755, 4897705273
+wikipedia: de:Weltvogelpark Walsrode
+image_alt: ''
+image_credit: ''
 ---
 Die braune Tafel „Vogelpark Walsrode“ führt in die Lüneburger Heide, nach Niedersachsen. Dort liegt auf rund 24 Hektar der Weltvogelpark, der nach eigenen Angaben über 4.000 Vögel aus mehreren hundert Arten zeigt.
 
