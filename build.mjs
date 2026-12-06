@@ -193,7 +193,16 @@ const wkey = w => String(w || '').trim().replace(/_/g, ' ').toLowerCase();
 const idsOf = p => { const s = String(p.meta.osm || ''); const l = s.split(/[\s,;]+/).filter(x => /^\d+$/.test(x)); return l.length ? l : ((p.slug.match(/^(\d{5,})-/) || [])[1] ? [p.slug.match(/^(\d{5,})-/)[1]] : []); };
 // 1) ausdrücklich genannte IDs, 2) alle Tafeln mit gleichem Wikipedia-Verweis
 for (const p of posts) for (const id of idsOf(p)) osmMap[id] = p.slug;
-for (const p of posts) { const k = wkey(p.meta.wikipedia); if (!k) continue; for (const t of tafelnAll) if (wkey(t.w) === k && !osmMap[t.i]) osmMap[t.i] = p.slug; }
+const nkey = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const byId = new Map(tafelnAll.map(t => [String(t.i), t]));
+for (const p of posts) {
+  const ids = idsOf(p), k = wkey(p.meta.wikipedia), prim = byId.get(ids[0]);
+  console.log(`Beitrag ${p.slug}: ausdrücklich ${ids.map(i => `${i} (${(byId.get(i) || {}).n || 'nicht in den Daten'})`).join(', ') || '-'}`);
+  if (!k) continue;
+  if (!prim || !prim.n) { console.log('  Wikipedia-Zuordnung übersprungen: Haupt-Tafel nicht in den Daten oder ohne Namen'); continue; }
+  // nur Tafeln mit gleichem Wikipedia-Artikel UND gleichem Namen wie die Haupt-Tafel gehören zum Beitrag
+  for (const t of tafelnAll) if (wkey(t.w) === k && nkey(t.n) === nkey(prim.n) && !osmMap[t.i]) { osmMap[t.i] = p.slug; console.log(`  + ${t.i} (${t.n}) über Wikipedia`); }
+}
 for (const p of posts) {
   const m = p.meta, osm = idsOf(p)[0] || null, wu = wikiUrl(m.wikipedia);
   const img = m.image ? `<figure><img src="${esc(safeUrl(m.image))}" alt="${esc(m.image_alt || m.title)}">${m.image_credit ? `<figcaption>${esc(m.image_credit)}</figcaption>` : ''}</figure>` : '';
