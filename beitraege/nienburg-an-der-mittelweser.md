@@ -1,9 +1,11 @@
 ---
-title: "Nienburg/Weser – die Stadt an der Furt"
+title: Nienburg/Weser – die Stadt an der Furt
 date: 2026-12-02
-summary: "Fachwerk, Spargel und über tausend Jahre Geschichte: was die braune Tafel zu Nienburg an der Weser verspricht."
-osm: 11589032501
+summary: 'Fachwerk, Spargel und über tausend Jahre Geschichte: was die braune Tafel zu Nienburg an der Weser verspricht.'
+osm: '11589032501'
 wikipedia: de:Nienburg/Weser
+image_alt: ''
+image_credit: ''
 ---
 Wer auf der Autobahn die braune Tafel „Nienburg/Weser“ sieht, fährt an einer der ältesten Städte der Mittelweser-Region vorbei. Rund 55 Kilometer südöstlich von Bremen und etwa 45 Kilometer nordwestlich von Hannover liegt die Kreisstadt am Fluss, mit gut 32.000 Einwohnern die größte Stadt der Region.
 
