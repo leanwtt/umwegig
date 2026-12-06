@@ -1,0 +1,68 @@
+# Redaktionsbereich (Sveltia CMS). Aufruf: deine-seite/admin
+backend:
+  name: github
+  repo: DEIN-GITHUB-NAME/DEIN-REPOSITORY   # <- anpassen, z. B. max/umwegig
+  branch: main                              # <- ggf. anpassen (Standard-Branch des Repos)
+locale: de
+media_folder: bilder
+public_folder: /bilder
+site_url: /
+display_url: /
+
+collections:
+  - name: beitraege
+    label: Beiträge
+    label_singular: Beitrag
+    folder: beitraege
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Titel, widget: string }
+      - { name: date, label: Datum, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: summary, label: Zusammenfassung, widget: text, hint: "Ein bis zwei Sätze, erscheint auf Karten und in Suchergebnissen." }
+      - { name: osm, label: OSM-ID(s), widget: string, required: false, hint: "Nummer der Tafel in OpenStreetMap. Mehrere Standorte mit Komma trennen, z. B. 123, 456." }
+      - { name: wikipedia, label: Wikipedia-Artikel, widget: string, required: false, hint: "Format: de:Artikelname, z. B. de:Bremer Rathaus. Alle Tafeln mit demselben Artikel werden automatisch verknüpft." }
+      - { name: image, label: Titelbild, widget: image, required: false }
+      - { name: image_alt, label: Bildbeschreibung, widget: string, required: false }
+      - { name: image_credit, label: Bildnachweis, widget: string, required: false, hint: "Urheber und Lizenz, z. B. Foto: Name, CC BY-SA 4.0" }
+      - name: body
+        label: Text
+        widget: markdown
+        buttons: [bold, italic, heading-two, bulleted-list, quote, link]
+        editor_components: []
+        hint: "Überschriften mit Überschrift 2, Aufzählungen und Zitate sind möglich. Quellenzeile am Ende nicht vergessen."
+
+  - name: seiten
+    label: Seitentexte
+    files:
+      - name: startseite
+        label: Startseite
+        file: inhalte/startseite.json
+        format: json
+        fields:
+          - { name: hero_text, label: Text unter der Hauptüberschrift, widget: text }
+          - { name: was_absatz1, label: "Was sind Unterrichtungstafeln? – Absatz 1", widget: text, hint: "**fett** ist möglich." }
+          - { name: was_absatz2, label: "Was sind Unterrichtungstafeln? – Absatz 2", widget: text }
+          - { name: legende_1, label: "Tafel-Legende 1 (Piktogramm)", widget: text }
+          - { name: legende_2, label: "Tafel-Legende 2 (Name)", widget: text }
+          - { name: legende_3, label: "Tafel-Legende 3 (Farbe)", widget: text }
+          - { name: warum_text, label: "Warum eine Karte dazu?", widget: text }
+          - name: schritte
+            label: So funktioniert Umwegig
+            widget: list
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: faq
+            label: Häufige Fragen
+            widget: list
+            summary: "{{fields.frage}}"
+            fields:
+              - { name: frage, label: Frage, widget: string }
+              - { name: antwort, label: Antwort, widget: text }
+          - { name: daten_text, label: "Woher kommen die Daten?", widget: text }
