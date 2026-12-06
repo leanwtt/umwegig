@@ -1,9 +1,11 @@
 ---
-title: "Wattenmeer – wenn das Meer zweimal am Tag verschwindet"
+title: Wattenmeer – wenn das Meer zweimal am Tag verschwindet
 date: 2026-12-06
-summary: "Die größte zusammenhängende Wattlandschaft der Welt ist UNESCO-Weltnaturerbe: was die braune Tafel zum Wattenmeer an der Nordsee meint."
-osm: 6566612276
-wikipedia: "de:Wattenmeer (Nordsee)"
+summary: 'Die größte zusammenhängende Wattlandschaft der Welt ist UNESCO-Weltnaturerbe: was die braune Tafel zum Wattenmeer an der Nordsee meint.'
+osm: 12128269340, 5963214901, 6566612276
+wikipedia: de:Wattenmeer (Nordsee)
+image_alt: ''
+image_credit: ''
 ---
 Die braune Tafel „UNESCO-Weltnaturerbe Wattenmeer“ gehört zu den besonderen Hinweisen an deutschen Autobahnen, denn sie zeigt dir keine Stadt und kein Bauwerk, sondern eine ganze Küstenlandschaft. Sie erstreckt sich entlang der Nordsee durch Deutschland, die Niederlande und Dänemark.
 
