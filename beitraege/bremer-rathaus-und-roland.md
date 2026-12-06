@@ -1,9 +1,11 @@
 ---
-title: "Rathaus und Roland – Bremens steinerne Freiheit"
+title: Rathaus und Roland – Bremens steinerne Freiheit
 date: 2026-12-04
-summary: "Ein gotisches Rathaus, ein fünfeinhalb Meter großer Ritter und eine Legende: warum die Bremer Tafel zum UNESCO-Welterbe führt."
-osm: 2112495247
-wikipedia: "de:Bremer Rathaus"
+summary: 'Ein gotisches Rathaus, ein fünfeinhalb Meter großer Ritter und eine Legende: warum die Bremer Tafel zum UNESCO-Welterbe führt.'
+osm: 2001922933, 2112495247
+wikipedia: de:Bremer Rathaus
+image_alt: ''
+image_credit: ''
 ---
 Wer in Bremen der braunen Tafel „Bremer Rathaus und Roland“ folgt, landet auf dem Marktplatz bei einem der bekanntesten Doppelmotive der Stadt. Beide Bauwerke stehen seit Juli 2004 auf der Welterbeliste der UNESCO.
 
