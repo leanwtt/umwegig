@@ -35,7 +35,16 @@ function parse(raw) {
   const meta = {}; let body = raw;
   if (m) {
     body = m[2];
-    for (const l of m[1].split('\n')) { const i = l.indexOf(':'); if (i > 0) meta[l.slice(0, i).trim()] = l.slice(i + 1).trim().replace(/^["']|["']$/g, ''); }
+    const lines = m[1].split('\n');
+    for (let k = 0; k < lines.length; k++) {
+      const l = lines[k], i = l.indexOf(':');
+      if (i <= 0 || /^\s/.test(l)) continue;
+      const key = l.slice(0, i).trim(); let v = l.slice(i + 1).trim();
+      if (/^[>|][+-]?$/.test(v)) { const parts = []; while (k + 1 < lines.length && /^\s+\S|^\s*$/.test(lines[k + 1])) parts.push(lines[++k].trim()); v = parts.join(v[0] === '|' ? '\n' : ' ').trim(); }
+      else if (/^".*"$/.test(v)) { try { v = JSON.parse(v); } catch { v = v.slice(1, -1); } }
+      else if (/^'.*'$/.test(v)) v = v.slice(1, -1).replace(/''/g, "'");
+      meta[key] = v;
+    }
   }
   return {meta, body};
 }
@@ -143,7 +152,8 @@ rmSync(OUT, {recursive: true, force: true});
 mkdirSync(OUT, {recursive: true});
 write('site.css', CSS);
 write('map-bg.svg', MAPBG);
-write('robots.txt', NOINDEX ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
+write('robots.txt', NOINDEX ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /admin/\nAllow: /\n');
+for (const d of ['admin', 'bilder']) if (existsSync(d)) cpSync(d, `${OUT}/${d}`, {recursive: true});
 if (existsSync('favicon.svg')) cpSync('favicon.svg', `${OUT}/favicon.svg`);
 for (const d of ['data', 'bilder']) if (existsSync(d)) cpSync(d, `${OUT}/${d}`, {recursive: true});
 for (const f of ['impressum.html', 'datenschutz.html'])
@@ -199,6 +209,8 @@ write('beitraege/index.html', page({
   body: `<h1>Beiträge</h1><p>Geschichten und Hintergründe zu einzelnen Tafeln.</p><div class="grid">${posts.map(card).join('') || '<p>Noch keine Beiträge.</p>'}</div>`}));
 
 // Startseite
+const DEF = {"hero_text": "Umwegig zeigt die braunen Hinweistafeln an Deutschlands Autobahnen, die auf Burgen, Städte und Landschaften neben der Strecke aufmerksam machen – und erzählt, was dahintersteckt.", "was_absatz1": "Das sind die braunen Schilder am Rand der Autobahn, die auf Sehenswürdigkeiten, Städte, Landschaften und Regionen in der Umgebung hinweisen. In der Straßenverkehrs-Ordnung (StVO) heißen sie **Zeichen 386.3**, „Touristische Unterrichtungstafel“.", "was_absatz2": "Sie gehören zur Familie der touristischen Hinweise: Zeichen 386.1 sind die einzelnen Hinweisschilder, Zeichen 386.2 touristische Wegweiser. Die Unterrichtungstafel ist die große Variante für die Autobahn, die schon im Vorbeifahren neugierig machen soll.", "legende_1": "**Das Piktogramm** zeigt auf einen Blick, worum es geht, etwa eine Burg, eine Kirche oder eine Landschaft.", "legende_2": "**Der Name** nennt das Ziel, das ein Stück neben der Strecke liegt.", "legende_3": "**Braun mit weißer Schrift** ist in Deutschland die Farbe für Kultur und Tourismus.", "warum_text": "Wer vorbeifährt, hat selten Zeit nachzuschauen, was hinter dem Namen steckt. Hier siehst du, wo die Tafeln stehen, und kannst in Ruhe nachlesen, was dich am Umweg erwartet.", "schritte": [{"titel": "Karte öffnen", "text": "Alle Tafeln liegen auf einer Karte, gebündelt zu Gruppen, die sich beim Hineinzoomen auflösen."}, {"titel": "Suchen und filtern", "text": "Finde Tafeln nach Namen oder zeige nur die mit Wikipedia-Verweis oder eigenem Beitrag."}, {"titel": "Mehr erfahren", "text": "Ein Klick öffnet Wikipedia, den Beitrag oder die Stelle in OpenStreetMap. Mit „Überrasch mich“ landest du bei einer zufälligen Tafel."}], "faq": [{"frage": "Sind das alle Tafeln in Deutschland?", "antwort": "Nein, es ist nur das, was in OpenStreetMap erfasst ist. Die Daten sind also nicht vollständig, und Namen oder Verweise fehlen manchmal."}, {"frage": "Darf ich dort anhalten?", "antwort": "Die Tafeln stehen am Rand der Autobahn und sind Hinweise aus dem Auto. Halten ist dort nicht erlaubt. Die Ziele erreichst du über die nächste Ausfahrt."}, {"frage": "Eine Tafel fehlt oder ist falsch. Was tun?", "antwort": "Im Popup jeder Tafel gibt es einen Link, mit dem du sie in OpenStreetMap korrigieren kannst. Nach der nächsten wöchentlichen Aktualisierung erscheint die Änderung hier."}], "daten_text": "Die Standorte stammen aus OpenStreetMap und werden einmal pro Woche aktualisiert. Fehlt eine Tafel, kann sie dort jeder ergänzen, sie erscheint dann automatisch hier."};
+let S = DEF; try { S = {...DEF, ...JSON.parse(readFileSync('inhalte/startseite.json', 'utf8'))}; } catch (e) { console.log('inhalte/startseite.json nicht lesbar, Standardtexte werden verwendet:', e.message); }
 const n = new Set(tafelnAll.filter(t => t.n).map(t => wkey(t.w) || String(t.n).trim().toLowerCase())).size;
 const IC = d => `<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC_BOOK = IC('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6"/>');
@@ -207,34 +219,29 @@ write('index.html', page({
   title: 'Tafelrunde – Touristische Unterrichtungstafeln in Deutschland',
   desc: 'Interaktive Karte der braunen touristischen Unterrichtungstafeln in Deutschland, mit Suche, Filter und Beiträgen.',
   body: `<section class="hero">${LOGO.replace('class="mark"','class="mark hm"')}<h1>${n ? `<span class="cnt" data-n="${n}">${n.toLocaleString('de')}</span> Gründe<br>für einen Umweg` : 'Gönn dir einen Umweg'}</h1>
-<p>Umwegig zeigt die braunen Hinweistafeln an Deutschlands Autobahnen, die auf Burgen, Städte und Landschaften neben der Strecke aufmerksam machen – und erzählt, was dahintersteckt.</p>
+<p>${inline(S.hero_text)}</p>
 <a class="btn big" href="/karte/">Zur Karte →</a>
 <div class="cta2"><a class="btn alt" href="/beitraege/">${IC_BOOK}Beiträge lesen</a><a class="btn alt" href="/karte/?zufall=1">${IC_DICE}Überrasch mich</a></div>
 ${n ? `<script>(function(){var e=document.querySelector('.cnt');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var n=+e.dataset.n,t0=performance.now(),D=1600;function f(t){var p=Math.min(1,(t-t0)/D),v=Math.round(n*(1-Math.pow(1-p,3)));e.textContent=v.toLocaleString('de');if(p<1)requestAnimationFrame(f)}e.textContent='0';requestAnimationFrame(f)})()</script>` : ''}</section>
 ${ROUTE}
 <h2 class="sg"><i>01</i>Was sind touristische Unterrichtungstafeln?</h2>
 <div class="split"><div>
-<p>Das sind die braunen Schilder am Rand der Autobahn, die auf Sehenswürdigkeiten, Städte, Landschaften und Regionen in der Umgebung hinweisen. In der Straßenverkehrs-Ordnung (StVO) heißen sie <strong>Zeichen 386.3</strong>, „Touristische Unterrichtungstafel“.</p>
-<p>Sie gehören zur Familie der touristischen Hinweise: Zeichen 386.1 sind die einzelnen Hinweisschilder, Zeichen 386.2 touristische Wegweiser. Die Unterrichtungstafel ist die große Variante für die Autobahn, die schon im Vorbeifahren neugierig machen soll.</p>
-<ul class="legend"><li><b>1</b><span><strong>Das Piktogramm</strong> zeigt auf einen Blick, worum es geht, etwa eine Burg, eine Kirche oder eine Landschaft.</span></li>
-<li><b>2</b><span><strong>Der Name</strong> nennt das Ziel, das ein Stück neben der Strecke liegt.</span></li>
-<li><b>3</b><span><strong>Braun mit weißer Schrift</strong> ist in Deutschland die Farbe für Kultur und Tourismus.</span></li></ul></div>
+<p>${inline(S.was_absatz1)}</p>
+<p>${inline(S.was_absatz2)}</p>
+<ul class="legend"><li><b>1</b><span>${inline(S.legende_1)}</span></li>
+<li><b>2</b><span>${inline(S.legende_2)}</span></li>
+<li><b>3</b><span>${inline(S.legende_3)}</span></li></ul></div>
 <figure class="bigsign">${SIGN}<figcaption>Schematische Darstellung</figcaption></figure></div>
 <h2 class="sg"><i>02</i>Warum eine Karte dazu?</h2>
-<p>Wer vorbeifährt, hat selten Zeit nachzuschauen, was hinter dem Namen steckt. Hier siehst du, wo die Tafeln stehen, und kannst in Ruhe nachlesen, was dich am Umweg erwartet.</p>
+<p>${inline(S.warum_text)}</p>
 <h2 class="sg"><i>03</i>So funktioniert Tafelrunde</h2>
-<ol class="steps">
-<li><b>Karte öffnen</b>Alle Tafeln liegen auf einer Karte, gebündelt zu Gruppen, die sich beim Hineinzoomen auflösen.</li>
-<li><b>Suchen und filtern</b>Finde Tafeln nach Namen oder zeige nur die mit Wikipedia-Verweis oder eigenem Beitrag.</li>
-<li><b>Mehr erfahren</b>Ein Klick öffnet Wikipedia, den Beitrag oder die Stelle in OpenStreetMap. Mit „Überrasch mich“ landest du bei einer zufälligen Tafel.</li></ol>
+<ol class="steps">${(S.schritte || []).map(x => `<li><b>${esc(x.titel)}</b>${inline(x.text || '')}</li>`).join('')}</ol>
 ${ROUTE}
 <div class="faq"><h2 class="sg"><i>04</i>Häufige Fragen</h2>
-<details><summary>Sind das alle Tafeln in Deutschland?</summary><p>Nein, es ist nur das, was in OpenStreetMap erfasst ist. Die Daten sind also nicht vollständig, und Namen oder Verweise fehlen manchmal.</p></details>
-<details><summary>Darf ich dort anhalten?</summary><p>Die Tafeln stehen am Rand der Autobahn und sind Hinweise aus dem Auto. Halten ist dort nicht erlaubt. Die Ziele erreichst du über die nächste Ausfahrt.</p></details>
-<details><summary>Eine Tafel fehlt oder ist falsch. Was tun?</summary><p>Im Popup jeder Tafel gibt es einen Link, mit dem du sie in OpenStreetMap korrigieren kannst. Nach der nächsten wöchentlichen Aktualisierung erscheint die Änderung hier.</p></details></div>
+${(S.faq || []).map(x => `<details><summary>${esc(x.frage)}</summary><p>${inline(x.antwort || '')}</p></details>`).join('')}</div>
 <h2 class="sg"><i>05</i>Neueste Beiträge</h2><div class="grid">${posts.slice(0, 3).map(card).join('') || '<p>Noch keine Beiträge.</p>'}</div>
 <h2 class="sg"><i>06</i>Woher kommen die Daten?</h2>
-<p>Die Standorte stammen aus OpenStreetMap und werden einmal pro Woche aktualisiert. Fehlt eine Tafel, kann sie dort jeder ergänzen, sie erscheint dann automatisch hier.</p>`}));
+<p>${inline(S.daten_text)}</p>`}));
 
 // 404-Seite
 write('404.html', page({title: 'Umweg erkannt – Tafelrunde', desc: 'Diese Seite gibt es nicht.',
@@ -244,6 +251,6 @@ if (SITE_URL && !NOINDEX) {   // Sitemap nur, wenn die Seite für Suchmaschinen 
   const urls = [['/', ''], ['/karte/', ''], ['/beitraege/', ''], ...posts.map(p => [`/beitraege/${p.slug}/`, p.meta.date || ''])];
   write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map(([u, d]) => `<url><loc>${SITE_URL}${u}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(d) ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n') + '\n</urlset>\n');
-  writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nDisallow: /admin/\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 }
 console.log(`Fertig: ${posts.length} Beitrag/Beiträge, ${n} Tafeln -> ${OUT}/`);
