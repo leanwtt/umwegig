@@ -17,7 +17,7 @@ function inline(t) {
     `<a href="${safeUrl(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${a}</a>`);
   return s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
-function md(src) {
+function md(src, br) {
   const out = [];
   for (const block of src.replace(/\r/g, '').trim().split(/\n{2,}/)) {
     const b = block.trim(); if (!b) continue;
@@ -26,7 +26,7 @@ function md(src) {
     if ((m = b.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) { out.push(`<figure><img src="${esc(safeUrl(m[2]))}" alt="${esc(m[1])}" loading="lazy">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ''}</figure>`); continue; }
     if (/^([-*]\s+.+\n?)+$/.test(b)) { out.push('<ul>' + b.split('\n').map(l => `<li>${inline(l.replace(/^[-*]\s+/, ''))}</li>`).join('') + '</ul>'); continue; }
     if (b.startsWith('>')) { out.push('<blockquote>' + inline(b.split('\n').map(l => l.replace(/^>\s?/, '')).join(' ')) + '</blockquote>'); continue; }
-    out.push('<p>' + inline(b.split('\n').join(' ')) + '</p>');
+    out.push('<p>' + b.split('\n').map(inline).join(br ? '<br>' : ' ') + '</p>');
   }
   return out.join('\n');
 }
@@ -156,8 +156,19 @@ write('robots.txt', NOINDEX ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nD
 for (const d of ['admin', 'bilder']) if (existsSync(d)) cpSync(d, `${OUT}/${d}`, {recursive: true});
 if (existsSync('favicon.svg')) cpSync('favicon.svg', `${OUT}/favicon.svg`);
 for (const d of ['data', 'bilder']) if (existsSync(d)) cpSync(d, `${OUT}/${d}`, {recursive: true});
-for (const f of ['impressum.html', 'datenschutz.html'])
-  if (existsSync(f)) write(f, readFileSync(f, 'utf8').replace('← Zurück zur Karte', '← Zur Startseite'));
+// Rechtstexte: bevorzugt aus inhalte/*.md (im Redaktionsbereich bearbeitbar), sonst die bisherige HTML-Datei
+const LEGAL = {impressum: ['Impressum', 'Impressum der Seite Tafelrunde.'], datenschutz: ['Datenschutzerklärung', 'Datenschutzerklärung der Seite Tafelrunde.']};
+for (const [name, [h1, desc]] of Object.entries(LEGAL)) {
+  const mdFile = `inhalte/${name}.md`;
+  const mdRaw = existsSync(mdFile) ? readFileSync(mdFile, 'utf8').replace(/^\uFEFF/, '') : null;
+  const mdIsTemplate = mdRaw && /\[VOR- UND NACHNAME\]/.test(mdRaw) && existsSync(`${name}.html`);
+  if (mdIsTemplate) console.log(`${mdFile} enthält noch Platzhalter, deshalb wird weiterhin ${name}.html verwendet.`);
+  if (mdRaw && !mdIsTemplate) {
+    const {meta, body} = parse(mdRaw);
+    write(`${name}.html`, page({title: `${meta.title || h1} – Tafelrunde`, desc, active: '',
+      body: `<article><p><a href="/">← Zur Startseite</a></p><h1>${esc(meta.title || h1)}</h1>${md(body, true)}</article>`}));
+  } else if (existsSync(`${name}.html`)) write(`${name}.html`, readFileSync(`${name}.html`, 'utf8').replace('← Zurück zur Karte', '← Zur Startseite'));
+}
 
 // Kartenseite
 if (existsSync('karte.html')) {
