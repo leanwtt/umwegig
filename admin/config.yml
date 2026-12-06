@@ -1,7 +1,7 @@
 # Redaktionsbereich (Sveltia CMS). Aufruf: deine-seite/admin
 backend:
   name: github
-  repo: DEIN-GITHUB-NAME/DEIN-REPOSITORY   # <- anpassen, z. B. max/umwegig
+  repo: leanwtt/umwegig   # <- anpassen, z. B. max/umwegig
   branch: main                              # <- ggf. anpassen (Standard-Branch des Repos)
 locale: de
 media_folder: bilder
