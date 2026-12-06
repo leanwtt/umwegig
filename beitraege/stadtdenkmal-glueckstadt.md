@@ -1,9 +1,11 @@
 ---
-title: "Glückstadt – die Stadt, die ein König auf dem Reißbrett entwarf"
+title: Glückstadt – die Stadt, die ein König auf dem Reißbrett entwarf
 date: 2026-12-04
-summary: "Ein Sechseck mit Marktplatz in der Mitte, gegründet 1617 am Elbufer: was die braune Tafel „Stadtdenkmal Glückstadt“ meint."
-osm: 598702087
-wikipedia: "de:Glückstadt"
+summary: 'Ein Sechseck mit Marktplatz in der Mitte, gegründet 1617 am Elbufer: was die braune Tafel „Stadtdenkmal Glückstadt“ meint.'
+osm: 598702087, 837469255
+wikipedia: de:Glückstadt
+image_alt: ''
+image_credit: ''
 ---
 Die braune Tafel „Stadtdenkmal Glückstadt“ verspricht keine einzelne Sehenswürdigkeit, sondern eine ganze Stadt. Glückstadt liegt an der Unterelbe in Schleswig-Holstein, etwa 60 Kilometer nordwestlich von Hamburg, und wurde nicht langsam groß, sondern geplant.
 
