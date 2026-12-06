@@ -1,9 +1,11 @@
 ---
-title: "Meeresmuseum Stralsund – Wale im alten Kloster"
+title: Meeresmuseum Stralsund – Wale im alten Kloster
 date: 2026-12-06
-summary: "Ein ehemaliges Dominikanerkloster in der Altstadt beherbergt Aquarien, eine Lederschildkröte und ein Walskelett: was die braune Tafel zum Meeresmuseum Stralsund meint."
-osm: 9042978077
-wikipedia: "de:Deutsches Meeresmuseum"
+summary: 'Ein ehemaliges Dominikanerkloster in der Altstadt beherbergt Aquarien, eine Lederschildkröte und ein Walskelett: was die braune Tafel zum Meeresmuseum Stralsund meint.'
+osm: '9042978077'
+wikipedia: de:Deutsches Meeresmuseum
+image_alt: ''
+image_credit: ''
 ---
 Die braune Tafel „Meeresmuseum Stralsund“ weist auf das Haus in der Altstadt hin, das zum Deutschen Meeresmuseum gehört. Die Stiftung betreibt in und um Stralsund vier Standorte, das Meeresmuseum ist der älteste davon.
 
